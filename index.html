@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Crown Hotel 2023 | Lilongwe</title>
+
+  <meta name="description"
+        content="Welcome to Crown Hotel 2023. Quality accommodation, entertainment and hospitality in Lilongwe.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: #f8f8f8;
+    }
+
+    /* NAVIGATION */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+
+    .logo {
+      color: #d4af37;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    .menu-btn {
+      display: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.62)),
+        url("images/hotel.jpg") center/cover no-repeat;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 100px 20px 40px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 80px);
+      margin-bottom: 15px;
+      color: #d4af37;
+    }
+
+    .hero h2 {
+      font-size: clamp(25px, 5vw, 42px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 19px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #111;
+      padding: 13px 27px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 5px;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #d4af37;
+      color: white;
+    }
+
+    /* GENERAL */
+    section {
+      padding: 80px 20px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #777;
+    }
+
+    /* ABOUT */
+    .about {
+      background: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    }
+
+    .about-text h3 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .about-text p {
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    /* SERVICES */
+    .services {
+      background: #f4f4f4;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 7px 20px rgba(0,0,0,.08);
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .card p {
+      color: #777;
+    }
+
+    /* ROOMS */
+    .rooms {
+      background: white;
+    }
+
+    .room-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .room-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .room-info {
+      padding: 25px;
+      text-align: left;
+    }
+
+    .room-info h3 {
+      margin-bottom: 8px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      background: #111;
+    }
+
+    .gallery .section-title h2 {
+      color: white;
+    }
+
+    .gallery .section-title p {
+      color: #aaa;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: .3s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.03);
+    }
+
+    /* BOOKING */
+    .booking {
+      background:
+        linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.78)),
+        url("images/booking.jpg") center/cover;
+      color: white;
+    }
+
+    .booking-box {
+      max-width: 750px;
+      margin: auto;
+      background: rgba(255,255,255,.1);
+      padding: 35px;
+      border-radius: 15px;
+      backdrop-filter: blur(8px);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 7px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-info div {
+      margin-bottom: 20px;
+    }
+
+    .contact-info h3 {
+      margin-bottom: 5px;
+    }
+
+    .contact-info p {
+      color: #666;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #080808;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    footer .footer-logo {
+      color: #d4af37;
+      font-size: 25px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: #aaa;
+      margin: 5px;
+    }
+
+    .social {
+      margin-top: 15px;
+    }
+
+    .social a {
+      color: #d4af37;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+  <nav>
+    <div class="logo">
+      CROWN <span>HOTEL 2023</span>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <ul id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#booking">Booking</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <h1>CROWN HOTEL</h1>
+
+    <h2>Experience Comfort. Enjoy Luxury.</h2>
+
+    <p>
+      Welcome to Crown Hotel 2023 — your destination for
+      comfort, entertainment and quality hospitality.
+    </p>
+
+    <a href="#booking" class="btn">
+      Book Your Stay
+    </a>
+
+    <a href="#about" class="btn btn-outline">
+      Explore Hotel
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>About Crown Hotel</h2>
+      <p>Comfort, hospitality and memorable experiences.</p>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="about-image">
+        <img src="images/hotel.jpg" alt="Crown Hotel">
+      </div>
+
+      <div class="about-text">
+
+        <h3>Welcome to Crown Hotel 2023</h3>
+
+        <p>
+          Crown Hotel is dedicated to providing guests with
+          a comfortable and enjoyable environment.
+        </p>
+
+        <p>
+          Whether you are visiting for business, relaxation,
+          entertainment or a special occasion, our team is
+          ready to make your experience memorable.
+        </p>
+
+        <a href="#contact" class="btn">
+          Contact Us
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SERVICES -->
+<section class="services" id="services">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Everything you need for a comfortable stay.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="icon">🛏️</div>
+        <h3>Comfortable Rooms</h3>
+        <p>
+          Relax in comfortable and welcoming rooms designed
+          for a pleasant stay.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="background-image: url("images/background.jpg");></div>
+        <div class="icon">🍽️</div>
+        <h3>Food & Dining</h3>
+        <p>
+          Enjoy delicious meals and refreshments in a
+          welcoming environment.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎮</div>
+        <h3>Entertainment</h3>
+        <p>
+          Enjoy exciting entertainment and gaming activities
+          at Crown Hotel.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📶</div>
+        <h3>Wi-Fi</h3>
+        <p>
+          Stay connected while enjoying your time at the hotel.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🅿️</div>
+        <h3>Parking</h3>
+        <p>
+          Convenient parking facilities for our guests.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⭐</div>
+        <h3>Quality Service</h3>
+        <p>
+          Friendly service focused on creating a great
+          guest experience.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Our Rooms</h2>
+      <p>Choose a comfortable place to stay.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card room-card">
+
+        <img src="images/room1.jpg" alt="Single Room">
+
+        <div class="room-info">
+          <h3>Singel Rooms</h3>
+          <p>
+            A comfortable room suitable for short and long stays.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="card room-card">
+
+        <img src="images/room2.jpg" alt="Double Room">
+
+        <div class="room-info">
+          <h3>Double Rooms</h3>
+          <p>
+            Enjoy additional comfort and a relaxing atmosphere.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="card room-card">
+
+        <img src="images/room 3.jpg" alt="Executive Room">
+
+        <div class="room-info">
+          <h3>Executive Rooms</h3>
+          <p>
+            A premium option for guests looking for extra comfort.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Our Gallery</h2>
+      <p>Take a look at Crown Hotel.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <img src="images/gallery1.jpg" alt="Crown Restaurant">
+      <img src="images/gallery2.jpg" alt="Hotel food">
+      <img src="images/gallery3.jpg" alt="Hotel food">
+      <img src="images/gallery4.jpg" alt="Hotel food">
+      <img src="images/gallery5.jpg" alt="Hotel food">
+      <img src="images/gallery6.jpg" alt="Hotel food">
+      <img src="images/gallery7.jpg" alt="Hotel food">
+      <img src="images/gallery8.jpg" alt="Hotel food">
+      <img src="images/gallery9.jpg" alt="Hotel food">
+      <img src="images/gallery10.jpg" alt="Hotel food">
+      <img src="images/gallery11.jpg" alt="Hotel food">
+      <img src="images/gallery12.jpg" alt="Hotel food">
+
+
+    </div>
+    
+    <div class="gallery-grid">
+
+      <img src="images/gallery20.jpg" alt="accomodation">
+      <img src="images/gallery21.jpg" alt="accomodation">
+      <img src="images/gallery25.jpg" alt="accomodation">
+     
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2 style="color:white;">Book Your Stay</h2>
+      <p style="color:#ddd;">
+        Send us your booking request.
+      </p>
+    </div>
+
+    <div class="booking-box">
+
+      <form onsubmit="sendBooking(event)">
+
+        <div class="form-grid">
+
+          <input
+            type="text"
+            id="name"
+            placeholder="Full Name"
+            required
+          >
+
+          <input
+            type="tel"
+            id="phone"
+            placeholder="Phone Number"
+            required
+          >
+
+          <input
+            type="date"
+            id="checkin"
+            required
+          >
+
+          <input
+            type="date"
+            id="checkout"
+            required
+          >
+
+          <select id="room" required>
+            <option value="">Select Room</option>
+            <option>Single Rooms</option>
+            <option>Double Rooms</option>
+            <option>Executive Rooms</option>
+          </select>
+
+          <input
+            type="number"
+            id="guests"
+            min="1"
+            placeholder="Number of Guests"
+            required
+          >
+
+          <textarea
+            id="message"
+            class="full"
+            placeholder="Additional message"
+          ></textarea>
+
+          <button class="btn full" type="submit">
+            Send Booking Request
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>We would love to hear from you.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+
+        <div>
+          <h3>📍 Location</h3>
+          <p>Daud Complex Lilongwe 3, Malawi opposite Maula Mall</p>
+        </div>
+
+        <div>
+          <h3>📞 Phone</h3>
+          <p>+265 997145147 </p>
+        </div>
+
+        <div>
+          <h3>📧 Email</h3>
+          <p>2023crownhotel@gmail.com</p>
+        </div>
+
+        <div>
+          <h3>🕐 Opening Hours</h3>
+          <p>Open daily</p>
+        </div>
+
+      </div>
+
+
+      <div>
+
+        <h3>Visit Crown Hotel</h3>
+
+        <p style="color:#666; margin:15px 0;">
+          For reservations, enquiries and more information,
+          contact our team today.
+        </p>
+
+        <a href="tel:+265 997145147" class="btn">
+          📞 Call Us
+        </a>
+
+        <a href="mailto:2023crownhotel@gmail.com" class="btn">
+          ✉️ Email Us
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="footer-logo">
+    CROWN HOTEL 2023
+  </div>
+
+  <p>
+    Comfort • Hospitality • Entertainment
+  </p>
+
+  <div class="social">
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+  </div>
+
+  <p>
+    © 2023 Crown Hotel. All Rights Reserved.
+  </p>
+
+</footer>
+
+
+<script>
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById("navLinks")
+      .classList.toggle("active");
+  }
+
+
+  // Booking form
+  function sendBooking(event) {
+
+    event.preventDefault();
+
+    const name =
+      document.getElementById("name").value;
+
+    const phone =
+      document.getElementById("phone").value;
+
+    const checkin =
+      document.getElementById("checkin").value;
+
+    const checkout =
+      document.getElementById("checkout").value;
+
+    const room =
+      document.getElementById("room").value;
+
+    const guests =
+      document.getElementById("guests").value;
+
+    const message =
+      document.getElementById("message").value;
+
+    const text =
+      "CROWN HOTEL BOOKING REQUEST%0A%0A" +
+      "Name: " + name + "%0A" +
+      "Phone: " + phone + "%0A" +
+      "Check-in: " + checkin + "%0A" +
+      "Check-out: " + checkout + "%0A" +
+      "Room: " + room + "%0A" +
+      "Guests: " + guests + "%0A" +
+      "Message: " + message;
+
+    /*
+      Replace 265XXXXXXXXX with the hotel's
+      actual WhatsApp number.
+    */
+
+    const whatsapp =
+      "https://wa.me/265 997145147?text=" + text;
+
+    window.open(whatsapp, "_blank");
+  }
+
+</script>
+
+</body>
+</html>
